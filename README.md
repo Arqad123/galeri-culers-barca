@@ -7,6 +7,9 @@ Aplikasi arsip milik fans FC Barcelona untuk mengunggah foto nobar dan laporan p
 Akun awal: **admin / admin123** (bisa membuka Panel Admin) dan **user / user123**.
 Data pengguna dan log aktivitas disimpan di `DATA_DIR/db.json`. Panel Admin menampilkan aktivitas secara langsung (real-time).
 
+## Logo
+Taruh file logo klub dengan nama `public/logo.png`. Jika file tidak ada, aplikasi memakai lambang komunitas bawaan.
+
 ## Kebutuhan
 - Node.js 20 atau lebih baru
 - Object Storage S3 (RustFS) dengan bucket **arsip-culers**
