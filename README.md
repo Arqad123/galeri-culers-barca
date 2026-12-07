@@ -1,4 +1,4 @@
-# Penya Culers Makassar
+# Cules Not Decul
 
 Aplikasi arsip milik fans FC Barcelona untuk mengunggah foto nobar dan laporan pertandingan ke **Cloud Object Storage** S3 (RustFS). Halaman depan juga memuat rekap El Cl&aacute;sico, karena fakta perlu diarsipkan.
 

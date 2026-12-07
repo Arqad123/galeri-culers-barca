@@ -5,7 +5,7 @@
     const { simpan, daftar, ambil, BUCKET } = require('./lib/storage');
 
     const app = express();
-require('./lib/auth')(app, { brand: 'Penya Culers Makassar', warna: '#a50044', slogan: 'Arsip foto nobar dan laporan laga Penya Culers Makassar. Musim 2025/26: Barca juara LaLiga, Madrid sibuk mengurus berkas Negreira.', loginBg: 'repeating-linear-gradient(90deg,#a50044 0 80px,#004d98 80px 160px)', aksi: {'/unggah':'Mengunggah berkas'} });
+require('./lib/auth')(app, { brand: 'Cules Not Decul', warna: '#a50044', slogan: 'Arsip foto nobar dan laporan laga komunitas Cules Not Decul. Musim 2025/26: Barca juara LaLiga, Madrid sibuk mengurus berkas Negreira.', loginBg: 'repeating-linear-gradient(90deg,#a50044 0 80px,#004d98 80px 160px)', aksi: {'/unggah':'Mengunggah berkas'} });
     const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10 * 1024 * 1024 } });
     app.use(express.urlencoded({ extended: true }));
     app.use(express.static(__dirname + '/public'));
@@ -13,7 +13,8 @@ require('./lib/auth')(app, { brand: 'Penya Culers Makassar', warna: '#a50044', s
     const HOST = process.env.HOST || '0.0.0.0';
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const tgl = d => new Date(d).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
-    const SIDE = `<div class="bx"><h3>Rekap El Cl&aacute;sico Terakhir</h3><div class="in" style="font:13px/1.7 Consolas,monospace">
+    const SIDE = `<div class="bx"><h3>Laga Paling Dikenang</h3><div class="in"><div style="text-align:center;padding:6px 0 10px"><div style="font-size:12px;color:#666">LaLiga &middot; 26 Oktober 2024 &middot; Santiago Bernab&eacute;u</div><div style="font:800 34px/1.2 Georgia,serif;margin:6px 0"><span style="color:#999">RMA</span> 0&ndash;4 <span style="color:#a50044">FCB</span></div><div style="font-size:12px">Lewandowski 2, Lamine Yamal, Raphinha</div></div><div style="background:#14213d;color:#edbb00;border-radius:8px;padding:10px 12px;font-size:13px"><b>Calma, calma.</b> Bernab&eacute;u terdiam, tribun putih kosong sebelum peluit akhir. Malam itu Madrid baru sadar: yang 4 itu bukan jumlah trofi, tapi jumlah gol.</div></div></div>
+<div class="bx"><h3>Rekap El Cl&aacute;sico Terakhir</h3><div class="in" style="font:13px/1.7 Consolas,monospace">
 Real Madrid 0&ndash;4 Barca &middot; LaLiga, Okt 2024<br>Real Madrid 2&ndash;5 Barca &middot; Supercopa, Jan 2025<br>
 Barca 3&ndash;2 Real Madrid &middot; Final Copa, Apr 2025<br>Barca 4&ndash;3 Real Madrid &middot; LaLiga, Mei 2025<br>
 Barca 3&ndash;2 Real Madrid &middot; Supercopa, Jan 2026<br>Barca 2&ndash;0 Real Madrid &middot; LaLiga, Mei 2026 (juara!)</div></div>
@@ -22,8 +23,8 @@ Barca 3&ndash;2 Real Madrid &middot; Supercopa, Jan 2026<br>Barca 2&ndash;0 Real
 
     function halaman(isi) {
       return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-      <title>Penya Culers Makassar</title><link rel="stylesheet" href="/style.css"></head><body>
-      <header><b>Penya Culers Makassar<small>Arsip Foto &amp; Laporan Pertandingan FC Barcelona</small></b><div class="m">Server ${esc(os.hostname())}<br>Bucket ${esc(BUCKET)}</div></header><section class="hero barca"><div class="hin"><div><h2>M&eacute;s que un club</h2><p>Arsip foto nobar dan laporan laga Penya Culers Makassar. Musim 2025/26: Barca juara LaLiga, Madrid sibuk mengurus berkas Negreira.</p><div class="chips"><span>Visca el Bar&ccedil;a</span><span>Juara LaLiga 2025/26</span><span>6 Cl&aacute;sico terakhir: 6 menang</span></div></div><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="60" fill="none" stroke="#fff" stroke-width="8"/><polygon points="75,45 101,64 91,94 59,94 49,64"/><path d="M75 15v30M131 60l-30 4M111 125l-20-31M39 125l20-31M19 60l30 4" stroke="#fff" stroke-width="6"/></svg></div></section>
+      <title>Cules Not Decul</title><link rel="stylesheet" href="/style.css"></head><body>
+      <header><b>Cules Not Decul<small>Komunitas Cules &middot; Arsip Foto &amp; Laporan Laga FC Barcelona</small></b><div class="m">Server ${esc(os.hostname())}<br>Bucket ${esc(BUCKET)}</div></header><section class="hero barca"><div class="hin"><div><h2>M&eacute;s que un club</h2><p>Arsip foto nobar dan laporan laga komunitas Cules Not Decul. Musim 2025/26: Barca juara LaLiga, Madrid sibuk mengurus berkas Negreira.</p><div class="chips"><span>Visca el Bar&ccedil;a</span><span>Juara LaLiga 2025/26</span><span>6 Cl&aacute;sico terakhir: 6 menang</span></div></div><svg viewBox="0 0 150 150"><defs><clipPath id="sh"><path d="M20 12h110v58c0 38-28 62-55 72C48 132 20 108 20 70z"/></clipPath></defs><g clip-path="url(#sh)"><rect x="0" y="0" width="150" height="150" fill="#004d98"/><rect x="38" y="40" width="18" height="110" fill="#a50044"/><rect x="74" y="40" width="18" height="110" fill="#a50044"/><rect x="110" y="40" width="18" height="110" fill="#a50044"/><rect x="0" y="12" width="150" height="30" fill="#edbb00"/></g><path d="M20 12h110v58c0 38-28 62-55 72C48 132 20 108 20 70z" fill="none" stroke="#edbb00" stroke-width="5"/><text x="75" y="34" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="#14213d">CND</text></svg></div></section>
       <div class="grid"><main>${isi}</main><aside>${SIDE}</aside></div></body></html>`;
     }
 
@@ -40,7 +41,10 @@ Barca 3&ndash;2 Real Madrid &middot; Supercopa, Jan 2026<br>Barca 2&ndash;0 Real
       } catch (e) {
         info = `<div class="note err"><b>Penyimpanan tidak dapat dihubungi.</b><br>${esc(e.name || '')}: ${esc(e.message)}</div>`;
       }
-      res.send(halaman(`<h1>Arsip Laga &amp; Nobar</h1><p class="sub">Unggah foto nobar dan laporan pertandingan. Utamakan laga melawan Madrid, stoknya banyak.</p>${info}
+      let stat = '';
+      try { const o = await daftar('laga/'); const kb = o.reduce((a, x) => a + x.Size, 0) / 1024;
+        stat = `<div class="stats"><div><b>${o.length}</b><span>Total berkas</span></div><div><b>${new Set(o.map(x => x.Key.split('/')[1])).size}</b><span>Kode Laga berbeda</span></div><div><b>${kb.toFixed(1)} KB</b><span>Ruang terpakai</span></div></div>`; } catch (e) {}
+      res.send(halaman(`<h1>Arsip Laga &amp; Nobar</h1><p class="sub">Unggah foto nobar dan laporan pertandingan. Utamakan laga melawan Madrid, stoknya banyak.</p>${stat}${info}
         <form method="post" action="/unggah" enctype="multipart/form-data"><fieldset><legend>Unggah Arsip</legend><div class="row">
           <div><label>Kode Laga</label><input name="kode" placeholder="CLA-2026-05" required></div>
           <div><label>Judul</label><input name="nama" required></div>
@@ -72,4 +76,4 @@ Barca 3&ndash;2 Real Madrid &middot; Supercopa, Jan 2026<br>Barca 2&ndash;0 Real
     });
 
     app.get('/health', (req, res) => res.json({ status: 'ok', host: os.hostname() }));
-    app.listen(PORT, HOST, () => console.log(`Penya Culers Makassar berjalan di http://${HOST}:${PORT}`));
+    app.listen(PORT, HOST, () => console.log(`Cules Not Decul berjalan di http://${HOST}:${PORT}`));
