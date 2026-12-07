@@ -5,6 +5,7 @@
     const { simpan, daftar, ambil, BUCKET } = require('./lib/storage');
 
     const app = express();
+require('./lib/auth')(app, { brand: 'Penya Culers Makassar', warna: '#a50044', slogan: 'Arsip foto nobar dan laporan laga Penya Culers Makassar. Musim 2025/26: Barca juara LaLiga, Madrid sibuk mengurus berkas Negreira.', loginBg: 'repeating-linear-gradient(90deg,#a50044 0 80px,#004d98 80px 160px)', aksi: {'/unggah':'Mengunggah berkas'} });
     const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10 * 1024 * 1024 } });
     app.use(express.urlencoded({ extended: true }));
     app.use(express.static(__dirname + '/public'));
@@ -22,7 +23,7 @@ Barca 3&ndash;2 Real Madrid &middot; Supercopa, Jan 2026<br>Barca 2&ndash;0 Real
     function halaman(isi) {
       return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
       <title>Penya Culers Makassar</title><link rel="stylesheet" href="/style.css"></head><body>
-      <header><b>Penya Culers Makassar<small>Arsip Foto &amp; Laporan Pertandingan FC Barcelona</small></b><div class="m">Server ${esc(os.hostname())}<br>Bucket ${esc(BUCKET)}</div></header>
+      <header><b>Penya Culers Makassar<small>Arsip Foto &amp; Laporan Pertandingan FC Barcelona</small></b><div class="m">Server ${esc(os.hostname())}<br>Bucket ${esc(BUCKET)}</div></header><section class="hero barca"><div class="hin"><div><h2>M&eacute;s que un club</h2><p>Arsip foto nobar dan laporan laga Penya Culers Makassar. Musim 2025/26: Barca juara LaLiga, Madrid sibuk mengurus berkas Negreira.</p><div class="chips"><span>Visca el Bar&ccedil;a</span><span>Juara LaLiga 2025/26</span><span>6 Cl&aacute;sico terakhir: 6 menang</span></div></div><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="60" fill="none" stroke="#fff" stroke-width="8"/><polygon points="75,45 101,64 91,94 59,94 49,64"/><path d="M75 15v30M131 60l-30 4M111 125l-20-31M39 125l20-31M19 60l30 4" stroke="#fff" stroke-width="6"/></svg></div></section>
       <div class="grid"><main>${isi}</main><aside>${SIDE}</aside></div></body></html>`;
     }
 
